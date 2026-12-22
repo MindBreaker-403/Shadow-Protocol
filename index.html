@@ -1,0 +1,789 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090707">
+<title>SHADOW PROTOCOL | Intelligence Division</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/portal.css">
+
+<style>
+:root {
+    --bg:#090707;
+    --panel:#120d0e;
+    --panel2:#1a1012;
+    --line:#492027;
+    --red:#e32636;
+    --bright:#ff4050;
+    --text:#f1e8e8;
+    --muted:#a18b8d;
+    --green:#d5a0a0;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Rajdhani',sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+body:before {
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:5;
+    opacity:.10;
+    background:repeating-linear-gradient(
+        transparent 0px,
+        transparent 3px,
+        rgba(255,40,55,.12) 4px
+    );
+}
+
+body:after {
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    background-image:
+        linear-gradient(rgba(255,40,55,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,40,55,.025) 1px,transparent 1px);
+    background-size:45px 45px;
+}
+
+a { color:inherit;text-decoration:none; }
+button { font:inherit;cursor:pointer; }
+
+.topbar {
+    min-height:70px;
+    padding:0 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    border-bottom:1px solid var(--line);
+    background:rgba(9,7,7,.96);
+    position:relative;
+    z-index:10;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.logo {
+    width:37px;
+    height:37px;
+    border:1px solid var(--red);
+    display:grid;
+    place-items:center;
+    color:var(--red);
+    font-family:'Orbitron';
+    font-weight:800;
+    box-shadow:0 0 18px #e3263644;
+    transform:rotate(45deg);
+}
+
+.logo span { transform:rotate(-45deg); }
+
+.brand-name {
+    font-family:'Orbitron';
+    font-size:14px;
+    letter-spacing:2px;
+    font-weight:700;
+}
+
+.brand-name small {
+    display:block;
+    font-family:'Share Tech Mono';
+    font-size:9px;
+    color:var(--muted);
+    letter-spacing:3px;
+    margin-top:5px;
+}
+
+.nav {
+    display:flex;
+    gap:25px;
+    font:10px 'Share Tech Mono';
+    color:#b6a1a2;
+}
+
+.nav a:hover { color:var(--bright); }
+
+.status {
+    color:#e7b3b7;
+    font:10px 'Share Tech Mono';
+}
+
+.dot {
+    display:inline-block;
+    width:7px;
+    height:7px;
+    background:var(--red);
+    border-radius:50%;
+    margin-right:8px;
+    box-shadow:0 0 10px var(--red);
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity:.3; }
+}
+
+.hero {
+    max-width:1250px;
+    margin:auto;
+    padding:100px 35px 85px;
+    position:relative;
+    z-index:2;
+    min-height:520px;
+    display:flex;
+    align-items:center;
+}
+
+.hero-content {
+    max-width:750px;
+    position:relative;
+    z-index:2;
+}
+
+.eyebrow {
+    color:var(--red);
+    font:11px 'Share Tech Mono';
+    letter-spacing:4px;
+    margin-bottom:26px;
+}
+
+.eyebrow:before {
+    content:"";
+    display:inline-block;
+    width:35px;
+    height:1px;
+    background:var(--red);
+    vertical-align:middle;
+    margin-right:12px;
+}
+
+h1 {
+    font-family:'Orbitron';
+    font-size:clamp(38px,7vw,78px);
+    line-height:1.14;
+    letter-spacing:-2px;
+}
+
+h1 span {
+    color:var(--red);
+    text-shadow:0 0 30px #e3263655;
+}
+
+.hero-description {
+    max-width:570px;
+    color:#b5a2a3;
+    font-size:19px;
+    line-height:1.6;
+    margin-top:24px;
+}
+
+.hero-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:35px;
+}
+
+.btn {
+    display:inline-block;
+    padding:15px 25px;
+    font:700 10px 'Orbitron';
+    letter-spacing:1.5px;
+    border:1px solid var(--red);
+    background:var(--red);
+    color:white;
+    transition:.25s;
+}
+
+.btn:hover {
+    background:var(--bright);
+    box-shadow:0 0 25px #e3263677;
+    transform:translateY(-3px);
+}
+
+.btn.secondary {
+    color:var(--bright);
+    background:transparent;
+}
+
+.btn.secondary:hover {
+    background:#e3263618;
+}
+
+.hero-art {
+    position:absolute;
+    right:7%;
+    top:115px;
+    width:270px;
+    height:270px;
+    border:1px solid #e3263655;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    opacity:.7;
+}
+
+.hero-art:before,
+.hero-art:after {
+    content:"";
+    position:absolute;
+    border:1px solid #e3263644;
+    border-radius:50%;
+}
+
+.hero-art:before { inset:23px; }
+.hero-art:after { inset:55px; }
+
+.orbit {
+    position:absolute;
+    inset:-12px;
+    border:1px dashed #e3263677;
+    border-radius:50%;
+    animation:spin 24s linear infinite;
+}
+
+@keyframes spin {
+    to { transform:rotate(360deg); }
+}
+
+.crosshair {
+    font-size:105px;
+    color:var(--red);
+    text-shadow:0 0 30px var(--red);
+    font-family:'Share Tech Mono';
+}
+
+.coordinates {
+    position:absolute;
+    bottom:35px;
+    right:25px;
+    font:10px 'Share Tech Mono';
+    color:#8d555a;
+}
+
+.section {
+    max-width:1250px;
+    margin:auto;
+    padding:40px 30px;
+    position:relative;
+    z-index:2;
+}
+
+.section-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:15px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:17px;
+    margin-bottom:24px;
+}
+
+.section-heading h2 {
+    font:16px 'Orbitron';
+    letter-spacing:2px;
+}
+
+.section-heading small {
+    color:var(--muted);
+    font:10px 'Share Tech Mono';
+}
+
+.metrics {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.metric,.panel,.mission {
+    background:linear-gradient(135deg,#1a1112,#100b0c);
+    border:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+}
+
+.metric { padding:23px; }
+
+.metric:before,.panel:before,.mission:before {
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:38px;
+    height:2px;
+    background:var(--red);
+}
+
+.metric-label {
+    color:var(--muted);
+    font:10px 'Share Tech Mono';
+    letter-spacing:1px;
+}
+
+.metric-value {
+    font:27px 'Orbitron';
+    margin:16px 0 6px;
+    color:var(--red);
+}
+
+.metric-note {
+    font-size:13px;
+    color:#a18b8d;
+}
+
+.dashboard {
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:18px;
+}
+
+.panel {
+    padding:24px;
+    min-height:260px;
+}
+
+.panel-title {
+    display:flex;
+    justify-content:space-between;
+    font:11px 'Share Tech Mono';
+    margin-bottom:25px;
+}
+
+.panel-title span:last-child { color:var(--red); }
+
+.chart {
+    height:140px;
+    display:flex;
+    align-items:end;
+    gap:9px;
+    border-bottom:1px solid #492027;
+    padding:0 4px;
+}
+
+.bar {
+    flex:1;
+    background:linear-gradient(to top,#79101d,#ff4050);
+    min-width:5px;
+    box-shadow:0 0 12px #e3263633;
+    animation:grow 1.5s ease-out;
+    transform-origin:bottom;
+}
+
+@keyframes grow {
+    from { transform:scaleY(.05); }
+    to { transform:scaleY(1); }
+}
+
+.chart-labels {
+    display:flex;
+    justify-content:space-between;
+    color:#997c7f;
+    font:9px 'Share Tech Mono';
+    margin-top:10px;
+}
+
+.feed {
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    font:11px 'Share Tech Mono';
+}
+
+.feed-item {
+    display:flex;
+    gap:12px;
+    color:#b5a2a3;
+    border-bottom:1px solid #321a1e;
+    padding-bottom:11px;
+}
+
+.feed-item time {
+    color:#a35b62;
+    white-space:nowrap;
+}
+
+.feed-item strong {
+    color:#e7b3b7;
+    font-weight:400;
+}
+
+.feed-item.warning strong { color:var(--red); }
+
+.missions {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+}
+
+.mission {
+    padding:24px;
+    min-height:190px;
+    transition:.25s;
+}
+
+.mission:hover {
+    border-color:var(--red);
+    transform:translateY(-4px);
+    box-shadow:0 10px 35px #e3263618;
+}
+
+.mission-code {
+    color:var(--red);
+    font:10px 'Share Tech Mono';
+}
+
+.mission h3 {
+    font:15px 'Orbitron';
+    margin:20px 0 11px;
+}
+
+.mission p {
+    color:#b5a2a3;
+    font-size:15px;
+    line-height:1.5;
+}
+
+.mission-status {
+    display:inline-block;
+    margin-top:18px;
+    font:9px 'Share Tech Mono';
+    color:#e7b3b7;
+    border:1px solid #e3263655;
+    padding:6px 9px;
+}
+
+.mission-status.open {
+    color:#f5c2c6;
+    border-color:#e32636;
+}
+
+.bottom-banner {
+    border:1px solid var(--line);
+    background:linear-gradient(100deg,#211012,#100a0b);
+    padding:30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.bottom-banner h3 {
+    font:16px 'Orbitron';
+    margin-bottom:9px;
+}
+
+.bottom-banner p {
+    color:var(--muted);
+    font-size:15px;
+}
+
+.footer {
+    border-top:1px solid var(--line);
+    margin-top:50px;
+    padding:27px 5%;
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    color:#997c7f;
+    font:10px 'Share Tech Mono';
+    position:relative;
+    z-index:2;
+}
+
+#clock { color:var(--red); }
+
+@media(max-width:800px) {
+    .hero-art { opacity:.15;right:-80px; }
+    .metrics { grid-template-columns:repeat(2,1fr); }
+    .dashboard { grid-template-columns:1fr; }
+    .missions { grid-template-columns:1fr; }
+    .nav { display:none; }
+    .bottom-banner {
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+
+@media(max-width:430px) {
+    .hero { padding-top:65px; }
+    .hero-description { font-size:16px; }
+    .metric { padding:15px; }
+    .metric-value { font-size:21px; }
+    .footer { flex-direction:column; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo"><span>S</span></div>
+        <div class="brand-name">
+            SHADOW PROTOCOL
+            <small>INTELLIGENCE DIVISION</small>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a href="#overview">OVERVIEW</a>
+        <a href="#intelligence">INTELLIGENCE</a>
+        <a href="#missions">MISSIONS</a>
+        <a href="#player-dashboard">OPERATOR PORTAL</a>
+    </nav>
+
+    <div class="status"><span class="dot"></span>SYSTEM ONLINE</div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">SECURE OPERATIONS NETWORK // 2026</div>
+
+        <h1>
+            THE TRUTH<br>
+            IS IN THE <span>SHADOWS.</span>
+        </h1>
+
+        <p class="hero-description">
+            A restricted intelligence environment. Investigate digital
+            traces, uncover hidden evidence and follow the signals
+            buried beneath the surface.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#missions" class="btn">BEGIN INVESTIGATION ↗</a>
+            <a href="#intelligence" class="btn secondary">VIEW INTELLIGENCE</a>
+        </div>
+    </div>
+
+    <div class="hero-art">
+        <div class="orbit"></div>
+        <div class="crosshair">⌖</div>
+    </div>
+
+    <div class="coordinates">SECTOR 07 // NODE 10.10.10.10</div>
+</section>
+
+<section class="player-panel" id="player-dashboard">
+    <div class="player-heading">
+        <h2>03 // SHADOW OPERATIONS</h2>
+        <span class="challenge-code">SECURE ACCESS // SHADOW LAB</span>
+    </div>
+
+    <div class="portal-grid">
+        <div class="portal-stat">
+            <small>AVAILABLE OPERATIONS</small>
+            <strong>07</strong>
+        </div>
+        <div class="portal-stat">
+            <small>VERIFICATION MODE</small>
+            <strong>LIVE</strong>
+        </div>
+        <div class="portal-stat">
+            <small>NETWORK STATUS</small>
+            <strong>ONLINE</strong>
+        </div>
+    </div>
+
+    <div class="section-heading" style="margin-top:30px">
+        <h2>AVAILABLE MISSIONS</h2>
+        <small>INVESTIGATE // DISCOVER // VERIFY</small>
+    </div>
+
+    <div class="challenge-list" id="challengeList" aria-live="polite">
+        LOADING OPERATIONS...
+    </div>
+</section>
+
+<section class="section" id="overview">
+    <div class="section-heading">
+        <h2>01 // SYSTEM OVERVIEW</h2>
+        <small>LIVE ENVIRONMENT MONITOR</small>
+    </div>
+
+    <div class="metrics">
+        <div class="metric">
+            <div class="metric-label">NETWORK STATUS</div>
+            <div class="metric-value">ACTIVE</div>
+            <div class="metric-note">Internal lab network</div>
+        </div>
+
+        <div class="metric">
+            <div class="metric-label">SECURITY LEVEL</div>
+            <div class="metric-value">RESTRICTED</div>
+            <div class="metric-note">Classified environment</div>
+        </div>
+
+        <div class="metric">
+            <div class="metric-label">ACTIVE SECTOR</div>
+            <div class="metric-value">07</div>
+            <div class="metric-note">Shadow operations</div>
+        </div>
+
+        <div class="metric">
+            <div class="metric-label">THREAT SIGNAL</div>
+            <div class="metric-value">DETECTED</div>
+            <div class="metric-note">Investigation required</div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="intelligence">
+    <div class="section-heading">
+        <h2>02 // INTELLIGENCE FEED</h2>
+        <small>SIMULATED TELEMETRY</small>
+    </div>
+
+    <div class="dashboard">
+        <div class="panel">
+            <div class="panel-title">
+                <span>NETWORK ACTIVITY</span>
+                <span>● MONITORING</span>
+            </div>
+
+            <div class="chart" id="chart"></div>
+
+            <div class="chart-labels">
+                <span>00:00</span><span>04:00</span>
+                <span>08:00</span><span>12:00</span>
+                <span>16:00</span><span>20:00</span>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title">
+                <span>OPERATION LOG</span>
+                <span>LIVE FEED</span>
+            </div>
+
+            <div class="feed">
+                <div class="feed-item">
+                    <time>08:41:02</time>
+                    <span><strong>[INFO]</strong> Secure node initialized</span>
+                </div>
+                <div class="feed-item">
+                    <time>08:42:17</time>
+                    <span><strong>[INFO]</strong> Internal link established</span>
+                </div>
+                <div class="feed-item warning">
+                    <time>08:44:39</time>
+                    <span><strong>[ALERT]</strong> Unknown archive detected</span>
+                </div>
+                <div class="feed-item">
+                    <time>08:47:10</time>
+                    <span><strong>[INFO]</strong> Evidence channel awaiting analyst</span>
+                </div>
+                <div class="feed-item warning">
+                    <time>08:50:26</time>
+                    <span><strong>[WARN]</strong> Unverified access attempt</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="missions">
+    <div class="section-heading">
+        <h2>03 // CLASSIFIED OPERATIONS</h2>
+        <small>ANALYST ACCESS REQUIRED</small>
+    </div>
+
+    <div class="missions">
+        <article class="mission">
+            <div class="mission-code">OP-001 // RECONNAISSANCE</div>
+            <h3>THE FIRST SIGNAL</h3>
+            <p>Every investigation begins with a trace. Find what the surface conceals.</p>
+            <span class="mission-status open">● INVESTIGATION OPEN</span>
+        </article>
+
+        <article class="mission">
+            <div class="mission-code">OP-002 // INTELLIGENCE</div>
+            <h3>THE LOST ARCHIVE</h3>
+            <p>A forgotten collection of records may reveal more than its owner intended.</p>
+            <span class="mission-status">● CLASSIFIED</span>
+        </article>
+
+        <article class="mission">
+            <div class="mission-code">OP-003 // PRIVILEGE</div>
+            <h3>THE FINAL LAYER</h3>
+            <p>Access is not authority. The deepest secrets remain behind another boundary.</p>
+            <span class="mission-status">● CLASSIFIED</span>
+        </article>
+    </div>
+</section>
+
+<section class="section">
+    <div class="bottom-banner">
+        <div>
+            <h3>THE SYSTEM REMEMBERS EVERYTHING.</h3>
+            <p>Somewhere in this environment, the first clue is waiting.</p>
+        </div>
+        <a href="#missions" class="btn secondary">BEGIN INVESTIGATION ↗</a>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <span>SHADOW PROTOCOL // INTERNAL USE ONLY</span>
+    <span>UNAUTHORIZED ACCESS IS PROHIBITED</span>
+    <span id="clock">--:--:--</span>
+</footer>
+
+<script>
+const chart = document.getElementById("chart");
+
+[35,55,42,70,48,85,60,45,76,54,92,65,48,72,58,82,43,68,90,55]
+.forEach(height => {
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    bar.style.height = height + "%";
+    chart.appendChild(bar);
+});
+
+function updateClock() {
+    document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+ });
+
+}
+
+updateClock();
+setInterval(updateClock,1000);
+</script>
+
+<script src="/assets/portal.js" defer></script>
+ </body>
+</html>
